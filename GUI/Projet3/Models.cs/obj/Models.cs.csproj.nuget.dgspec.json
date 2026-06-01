@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\mehdi\\Desktop\\Projet3\\Models.cs\\Models.cs.csproj": {}
+    "D:\\6ttrinfo\\projet-3-tournoi_elo\\GUI\\Projet3\\Models.cs\\Models.cs.csproj": {}
   },
   "projects": {
-    "C:\\Users\\mehdi\\Desktop\\Projet3\\Models.cs\\Models.cs.csproj": {
+    "D:\\6ttrinfo\\projet-3-tournoi_elo\\GUI\\Projet3\\Models.cs\\Models.cs.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\mehdi\\Desktop\\Projet3\\Models.cs\\Models.cs.csproj",
+        "projectUniqueName": "D:\\6ttrinfo\\projet-3-tournoi_elo\\GUI\\Projet3\\Models.cs\\Models.cs.csproj",
         "projectName": "Models.cs",
-        "projectPath": "C:\\Users\\mehdi\\Desktop\\Projet3\\Models.cs\\Models.cs.csproj",
-        "packagesPath": "C:\\Users\\mehdi\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\mehdi\\Desktop\\Projet3\\Models.cs\\obj\\",
+        "projectPath": "D:\\6ttrinfo\\projet-3-tournoi_elo\\GUI\\Projet3\\Models.cs\\Models.cs.csproj",
+        "packagesPath": "C:\\Users\\10NouEl-52\\.nuget\\packages\\",
+        "outputPath": "D:\\6ttrinfo\\projet-3-tournoi_elo\\GUI\\Projet3\\Models.cs\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\mehdi\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\10NouEl-52\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -24,6 +24,7 @@
         },
         "frameworks": {
           "net8.0": {
+            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {}
           }
@@ -37,10 +38,12 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net8.0": {
+          "framework": "net8.0",
           "targetAlias": "net8.0",
           "imports": [
             "net461",
@@ -53,12 +56,26 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.27, 8.0.27]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.27, 8.0.27]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[8.0.27, 8.0.27]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Users\\mehdi\\.dotnet\\sdk\\8.0.421/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

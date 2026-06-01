@@ -1,8 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "MAxjoTIMNuc=",
+  "dgSpecHash": "+40T/v+U3sU=",
   "success": true,
-  "projectFilePath": "C:\\Users\\mehdi\\Desktop\\Projet3\\Models.cs\\Models.cs.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "D:\\6ttrinfo\\projet-3-tournoi_elo\\GUI\\Projet3\\Models.cs\\Models.cs.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\10NouEl-52\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.27\\microsoft.netcore.app.ref.8.0.27.nupkg.sha512",
+    "C:\\Users\\10NouEl-52\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.27\\microsoft.windowsdesktop.app.ref.8.0.27.nupkg.sha512",
+    "C:\\Users\\10NouEl-52\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.27\\microsoft.aspnetcore.app.ref.8.0.27.nupkg.sha512"
+  ],
   "logs": []
 }
