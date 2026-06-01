@@ -1,0 +1,17 @@
+CREATE TABLE players (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    elo INTEGER NOT NULL DEFAULT 1200
+);
+
+CREATE TABLE matches (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    player_a_id INTEGER NOT NULL REFERENCES players (id),
+    player_b_id INTEGER NOT NULL REFERENCES players (id),
+    result REAL NOT NULL CHECK (result IN (0.0, 0.5, 1.0)),
+    elo_a_before INTEGER NOT NULL,
+    elo_a_after INTEGER NOT NULL,
+    elo_b_before INTEGER NOT NULL,
+    elo_b_after INTEGER NOT NULL,
+    date TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
