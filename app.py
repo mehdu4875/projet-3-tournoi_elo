@@ -1,4 +1,6 @@
-from flask import Flask, request, jsonify
+import os
+
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import module
 
@@ -119,6 +121,21 @@ def recalculate():
         return format_response("ok", {"matches_recalculated": count}), 200
     except Exception as e:
         return format_response("error", error=str(e)), 500 # 500 = Erreur serveur [cite: 50] 
+
+# --- ROUTE POUR AFFICHER LE DASHBOARD WEB ---
+
+@app.route('/dashboard', methods=['GET'])
+def serve_dashboard():
+    # Envoie le fichier HTML quand le prof tape /dashboard
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    return send_from_directory(os.path.join(BASE_DIR, 'templates'), 'dashboard.html')
+
+@app.route('/dashboard.js', methods=['GET'])
+def serve_js():
+    # Permet au HTML de charger son script Javascript associé
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    return send_from_directory(os.path.join(BASE_DIR, 'templates'), 'dashboard.js')
+
 
 if __name__ == '__main__':
     # Lance le serveur sur le port 5000
