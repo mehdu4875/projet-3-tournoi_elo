@@ -100,3 +100,6 @@ def test_recalculate_chain_idempotent():
     
     # Le classement doit être exactement le même après un recalcul total
     assert ranking_before == ranking_after
+
+if __name__ == '__main__':
+    pytest.main(["-v"])
