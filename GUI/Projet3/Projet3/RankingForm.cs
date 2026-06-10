@@ -14,34 +14,19 @@ namespace Projet3
 
         public RankingForm()
         {
-            this.Text = "ÉLITE TOURNAMENT - C# MANAGER";
-            this.Size = new Size(650, 550);
+            this.Text = "Gestionnaire de Tournoi";
+            this.Size = new Size(600, 500);
             this.StartPosition = FormStartPosition.CenterScreen;
-            
-            // 🎨 APPLICATION DU THÈME GLOBAL
-            Theme.ApplyToForm(this);
 
-            // Titre de la fenêtre
-            Label lblTitle = new Label 
-            { 
-                Text = "🏆 CLASSEMENT MONDIAL", 
-                Location = new Point(20, 20), 
-                Size = new Size(300, 30), 
-                Font = Theme.FontTitle,
-                ForeColor = Theme.AccentGold 
-            };
-
-            btnRefresh = new Button { Text = "🔄 RAFRAÎCHIR", Size = new Size(140, 40), Location = new Point(310, 15) };
-            Theme.StyleButton(btnRefresh);
+            btnRefresh = new Button { Text = "Rafraîchir", Size = new Size(100, 30), Location = new Point(20, 20) };
             btnRefresh.Click += new EventHandler(BtnRefresh_Click);
 
-            btnNewMatch = new Button { Text = "⚔️ + NOUVEAU MATCH", Size = new Size(160, 40), Location = new Point(455, 15) };
-            Theme.StyleButton(btnNewMatch, true); // True = Style Doré
+            btnNewMatch = new Button { Text = "Nouveau Match", Size = new Size(120, 30), Location = new Point(130, 20) };
             btnNewMatch.Click += new EventHandler(BtnNewMatch_Click);
 
             dgvRanking = new DataGridView();
             dgvRanking.Location = new Point(20, 70);
-            dgvRanking.Size = new Size(595, 420);
+            dgvRanking.Size = new Size(540, 370);
             dgvRanking.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvRanking.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvRanking.ReadOnly = true;
@@ -50,10 +35,7 @@ namespace Projet3
             dgvRanking.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvRanking.DoubleClick += new EventHandler(DgvRanking_DoubleClick);
 
-            // 🎨 APPLICATION DU THÈME AU TABLEAU
-            Theme.StyleDataGridView(dgvRanking);
-
-            this.Controls.AddRange(new Control[] { lblTitle, btnRefresh, btnNewMatch, dgvRanking });
+            this.Controls.AddRange(new Control[] { btnRefresh, btnNewMatch, dgvRanking });
             this.Load += new EventHandler(RankingForm_Load);
         }
 
@@ -90,11 +72,11 @@ namespace Projet3
             dgvRanking.DataSource = ranking;
 
             if (dgvRanking.Columns["id"] != null) dgvRanking.Columns["id"].Visible = false;
-            if (dgvRanking.Columns["name"] != null) dgvRanking.Columns["name"].HeaderText = "PSEUDO DU JOUEUR";
-            if (dgvRanking.Columns["elo"] != null) dgvRanking.Columns["elo"].HeaderText = "SCORE ELO";
+            if (dgvRanking.Columns["name"] != null) dgvRanking.Columns["name"].HeaderText = "Pseudo";
+            if (dgvRanking.Columns["elo"] != null) dgvRanking.Columns["elo"].HeaderText = "Score ELO";
 
             btnRefresh.Enabled = btnNewMatch.Enabled = true;
-            btnRefresh.Text = "🔄 RAFRAÎCHIR";
+            btnRefresh.Text = "Rafraîchir";
         }
     }
 }

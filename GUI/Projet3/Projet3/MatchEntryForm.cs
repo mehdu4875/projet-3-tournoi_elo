@@ -18,42 +18,29 @@ namespace Projet3
         public MatchEntryForm()
         {
             this.Text = "Saisie d'un Match";
-            this.Size = new Size(420, 520);
+            this.Size = new Size(350, 350);
             this.StartPosition = FormStartPosition.CenterParent;
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
 
-            // 🎨 THÈME
-            Theme.ApplyToForm(this);
+            Label lblJoueurA = new Label { Text = "Joueur A :", Location = new Point(20, 20), Width = 100 };
+            cbPlayerA = new ComboBox { Location = new Point(130, 18), Width = 180, DropDownStyle = ComboBoxStyle.DropDownList };
 
-            Label lblTitle = new Label { Text = "⚔️ NOUVEL AFFRONTEMENT", Location = new Point(20, 20), Size = new Size(300, 30), Font = Theme.FontTitle, ForeColor = Theme.AccentGold };
+            Label lblJoueurB = new Label { Text = "Joueur B :", Location = new Point(20, 60), Width = 100 };
+            cbPlayerB = new ComboBox { Location = new Point(130, 58), Width = 180, DropDownStyle = ComboBoxStyle.DropDownList };
 
-            // Panel pour englober la sélection des joueurs (effet Card)
-            Panel pnlPlayers = new Panel { Location = new Point(20, 70), Size = new Size(360, 160), BackColor = Theme.CardBackground, BorderStyle = BorderStyle.FixedSingle };
-            
-            Label lblJoueurA = new Label { Text = "Joueur A (Blancs) :", Location = new Point(15, 15), Width = 150, ForeColor = Theme.TextMuted };
-            cbPlayerA = new ComboBox { Location = new Point(15, 40), Width = 320, DropDownStyle = ComboBoxStyle.DropDownList, BackColor = Theme.Background, ForeColor = Theme.TextMain, FlatStyle = FlatStyle.Flat };
+            Label lblResultat = new Label { Text = "Résultat :", Location = new Point(20, 100), Width = 100 };
+            rbWinA = new RadioButton { Text = "Victoire Joueur A", Location = new Point(130, 100), Width = 150, Checked = true };
+            rbDraw = new RadioButton { Text = "Match Nul", Location = new Point(130, 125), Width = 150 };
+            rbWinB = new RadioButton { Text = "Victoire Joueur B", Location = new Point(130, 150), Width = 150 };
 
-            Label lblJoueurB = new Label { Text = "Joueur B (Noirs) :", Location = new Point(15, 85), Width = 150, ForeColor = Theme.TextMuted };
-            cbPlayerB = new ComboBox { Location = new Point(15, 110), Width = 320, DropDownStyle = ComboBoxStyle.DropDownList, BackColor = Theme.Background, ForeColor = Theme.TextMain, FlatStyle = FlatStyle.Flat };
-            pnlPlayers.Controls.AddRange(new Control[] { lblJoueurA, cbPlayerA, lblJoueurB, cbPlayerB });
+            Label lblKFactor = new Label { Text = "K-Factor :", Location = new Point(20, 190), Width = 100 };
+            numKFactor = new NumericUpDown { Location = new Point(130, 188), Width = 60, Minimum = 10, Maximum = 50, Value = 32 };
 
-            // Panel pour les résultats
-            Panel pnlResult = new Panel { Location = new Point(20, 245), Size = new Size(360, 130), BackColor = Theme.CardBackground, BorderStyle = BorderStyle.FixedSingle };
-            Label lblResultat = new Label { Text = "Résultat du match :", Location = new Point(15, 15), Width = 150, ForeColor = Theme.TextMuted };
-            rbWinA = new RadioButton { Text = "Victoire Joueur A", Location = new Point(30, 45), Width = 150, Checked = true };
-            rbDraw = new RadioButton { Text = "Match Nul", Location = new Point(30, 70), Width = 150 };
-            rbWinB = new RadioButton { Text = "Victoire Joueur B", Location = new Point(30, 95), Width = 150 };
-            pnlResult.Controls.AddRange(new Control[] { lblResultat, rbWinA, rbDraw, rbWinB });
-
-            Label lblKFactor = new Label { Text = "K-Factor :", Location = new Point(20, 395), Width = 70, ForeColor = Theme.TextMuted };
-            numKFactor = new NumericUpDown { Location = new Point(90, 393), Width = 60, Minimum = 10, Maximum = 50, Value = 32, BackColor = Theme.CardBackground, ForeColor = Theme.TextMain, BorderStyle = BorderStyle.FixedSingle };
-
-            btnSubmit = new Button { Text = "ENREGISTRER LE MATCH", Location = new Point(20, 430), Size = new Size(360, 40) };
-            Theme.StyleButton(btnSubmit, true);
+            btnSubmit = new Button { Text = "Enregistrer", Location = new Point(20, 240), Size = new Size(290, 40) };
             btnSubmit.Click += new EventHandler(BtnSubmit_Click);
 
-            this.Controls.AddRange(new Control[] { lblTitle, pnlPlayers, pnlResult, lblKFactor, numKFactor, btnSubmit });
+            this.Controls.AddRange(new Control[] { lblJoueurA, cbPlayerA, lblJoueurB, cbPlayerB, lblResultat, rbWinA, rbDraw, rbWinB, lblKFactor, numKFactor, btnSubmit });
             this.Load += new EventHandler(MatchEntryForm_Load);
         }
 
@@ -78,7 +65,7 @@ namespace Projet3
             btnSubmit.Enabled = false; btnSubmit.Text = "Enregistrement...";
             bool success = await ApiClient.CreateMatchAsync(playerA, playerB, result, (int)numKFactor.Value);
             if (success) this.Close();
-            else { btnSubmit.Enabled = true; btnSubmit.Text = "ENREGISTRER LE MATCH"; }
+            else { btnSubmit.Enabled = true; btnSubmit.Text = "Enregistrer"; }
         }
     }
 }
