@@ -1,0 +1,5 @@
+# Ignore les dossiers de build
+bin/
+obj/
+# Ignore la base de données (si tu ne veux pas la synchroniser)
+*.sqlite
